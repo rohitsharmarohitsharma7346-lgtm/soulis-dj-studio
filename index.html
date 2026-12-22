@@ -2,596 +2,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <link rel="manifest" href="./manifest.json">
- <meta name="theme-color" content="#080817">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOULIS DJ STUDIO ULTIMATE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<link rel="manifest" href="./manifest.json">
+<title>SOULIS DJ STUDIO</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080812;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;background:#080817;color:white;
+ font-family:Arial,sans-serif;padding:15px;
 }
-header{
- padding:22px 5px;color:#00eaff;font-size:25px;
- font-weight:bold;text-shadow:0 0 15px #00eaff;
+h1{text-align:center;color:#00eaff;text-shadow:0 0 15px #00eaff}
+h2{color:#ff35e9;font-size:19px}
+section{
+ background:#12152b;border:1px solid #34345e;
+ border-radius:15px;padding:15px;margin:14px 0;
 }
-.sub{color:#a78bfa;font-size:12px;letter-spacing:3px}
-.panel{
- background:#17172a;border:1px solid #773cff;
- border-radius:16px;margin:12px;padding:16px;
-}
-h3{color:#00eaff}
 button{
- background:#792cff;color:white;border:0;
- border-radius:9px;padding:11px 14px;margin:5px;
- font-weight:bold;
+ background:linear-gradient(120deg,#00c8ff,#a000ff);
+ color:white;border:0;border-radius:9px;
+ padding:11px;margin:4px;font-weight:bold;
 }
-button:active{background:#00aaff}
-button:disabled{opacity:.45}
-input[type=file]{width:100%;margin:12px 0}
-input[type=text]{
- width:100%;padding:12px;border-radius:8px;
- border:1px solid #773cff;background:#080812;
- color:white;font-size:15px;
+input,select{
+ width:100%;margin:7px 0;padding:10px;
+ border-radius:8px;border:1px solid #555;
+ background:#20233b;color:white;
 }
-audio{width:100%;margin-top:8px}
-input[type=range]{width:100%;accent-color:#00eaff}
-.deck{border:1px solid #00cfff;border-radius:12px;padding:12px;margin-top:12px}
-.eq{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.band{display:flex;flex-direction:column;align-items:center;gap:8px}
-.band input{height:90px;width:24px;writing-mode:vertical-lr;direction:rtl}
-.band small{font-size:10px;color:#c58aff}
-.row{display:flex;justify-content:space-around;gap:8px}
-.row button{flex:1}
-.value{font-size:12px;color:#c58aff}
-.track{
- background:#101020;border:1px solid #39305f;
- border-radius:10px;padding:10px;margin:9px 0;
- text-align:left;
-}
-.track-title{font-weight:bold;color:white}
-.track-artist{font-size:12px;color:#b9a5e8;margin-top:5px}
-.track-actions{display:flex;gap:5px;flex-wrap:wrap}
-.track-actions button{font-size:11px;padding:9px}
-.status{color:#00eaff;font-size:12px}
-footer{padding:25px;color:#777}
+.deck{border:1px solid #00cfff;padding:12px;border-radius:12px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:5px}
+.controls button{flex:1}
+.eqrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eqrow input{width:65%}
+small{color:#aaa}
+#results button{width:100%;text-align:left;background:#202747}
 </style>
 </head>
 
 <body>
+<h1>🎧 SOULIS DJ STUDIO</h1>
+<p style="text-align:center;color:#aaa">Your Personal DJ Mixing Studio</p>
 
-<header>🎧 SOULIS DJ STUDIO</header>
-<div class="sub">ULTIMATE MUSIC EXPERIENCE</div>
+<section>
+<h2>🌐 Online Music</h2>
+<input id="search" placeholder="Search music or artist...">
+<button onclick="searchMusic()">SEARCH MUSIC</button>
+<div id="results"></div>
+</section>
 
-<div class="panel">
-<h3>🎵 DUAL DJ DECK</h3>
+<section>
+<h2>🎛️ Dual Decks</h2>
+<div class="deck">
+<h2>🔵 DECK A</h2>
+<input type="file" accept="audio/*" onchange="loadLocal(event,'A')">
+<div id="nameA">No track loaded</div>
+<audio id="audioA" crossorigin="anonymous"></audio>
+<div class="controls">
+<button onclick="playDeck('A')">▶ Play</button>
+<button onclick="pauseDeck('A')">⏸ Pause</button>
+<button onclick="stopDeck('A')">⏹ Stop</button>
+</div>
+</div>
 
 <div class="deck">
-<h3>DECK A</h3>
-<input type="file" id="fileA" accept="audio/*">
-<audio id="audioA" controls crossorigin="anonymous"></audio>
-<button id="playA">PLAY A</button>
-<p id="trackA" class="value">No song loaded</p>
-</div>
-
-<div class="deck">
-<h3>DECK B</h3>
-<input type="file" id="fileB" accept="audio/*">
-<audio id="audioB" controls crossorigin="anonymous"></audio>
-<button id="playB">PLAY B</button>
-<p id="trackB" class="value">No song loaded</p>
+<h2>🟣 DECK B</h2>
+<input type="file" accept="audio/*" onchange="loadLocal(event,'B')">
+<div id="nameB">No track loaded</div>
+<audio id="audioB" crossorigin="anonymous"></audio>
+<div class="controls">
+<button onclick="playDeck('B')">▶ Play</button>
+<button onclick="pauseDeck('B')">⏸ Pause</button>
+<button onclick="stopDeck('B')">⏹ Stop</button>
 </div>
 </div>
+</section>
 
-<div class="panel">
-<h3>🌐 ONLINE MUSIC SEARCH</h3>
-<input id="onlineSearch" type="text"
-placeholder="Search songs or artists...">
-<button id="searchMusic">🔍 SEARCH MUSIC</button>
-<p id="onlineStatus" class="status">Search online music</p>
-<div id="onlineResults"></div>
+<section>
+<h2>↔️ Crossfader</h2>
+<label>Deck A ← → Deck B</label>
+<input type="range" min="0" max="100" value="50" id="cross" oninput="crossfade()">
+</section>
+
+<section>
+<h2>🔊 Sound Controls</h2>
+<label>Master Volume</label>
+<input type="range" min="0" max="100" value="80" oninput="masterVolume(this.value)">
+<label>Bass</label>
+<input type="range" min="-20" max="20" value="0" oninput="setBass(this.value)">
+<label>Treble</label>
+<input type="range" min="-20" max="20" value="0" oninput="setTreble(this.value)">
+</section>
+
+<section>
+<h2>🎚️ 10-Band Equalizer</h2>
+<div id="equalizer"></div>
+</section>
+
+<section>
+<h2>✨ Effects</h2>
+<label>Echo</label>
+<input type="range" min="0" max="0.8" step="0.05" value="0" oninput="setEcho(this.value)">
+<label>Reverb</label>
+<input type="range" min="0" max="1" step="0.05" value="0" oninput="setReverb(this.value)">
+<label>Playback Speed</label>
+<input type="range" min="0.5" max="1.5" step="0.05" value="1" oninput="setSpeed(this.value)">
+</section>
+
+<section>
+<h2>🎼 Presets</h2>
+<div class="controls">
+<button onclick="preset('normal')">Normal</button>
+<button onclick="preset('bass')">Deep Bass</button>
+<button onclick="preset('slow')">Slow</button>
+<button onclick="preset('reset')">Reset All</button>
 </div>
+</section>
 
-<div class="panel">
-<h3>🎚️ CROSSFADER</h3>
-<input type="range" id="cross" min="0" max="100" value="50">
-<p class="value">A ← MIX → B</p>
-</div>
+<section>
+<h2>⏺️ Mix Recording</h2>
+<button onclick="startRecording()">● Start Recording</button>
+<button onclick="stopRecording()">■ Stop & Save</button>
+<p id="recordStatus">Recording stopped</p>
+</section>
 
-<div class="panel">
-<h3>🔊 BASS BOOST</h3>
-<input type="range" id="bass" min="0" max="20" value="0">
-<p id="bassVal" class="value">0 dB</p>
-
-<h3>✨ TREBLE</h3>
-<input type="range" id="treble" min="-10" max="10" value="0">
-<p id="trebleVal" class="value">0 dB</p>
-
-<h3>🎧 MASTER VOLUME</h3>
-<input type="range" id="volume" min="0" max="100" value="80">
-</div>
-
-<div class="panel">
-<h3>🎛️ 10 BAND EQUALIZER</h3>
-<div class="eq" id="eq"></div>
-<button id="flat">RESET EQ</button>
-</div>
-
-<div class="panel">
-<h3>⚡ DJ EFFECTS</h3>
-<div class="row">
-<button id="echo">ECHO OFF</button>
-<button id="reverb">REVERB OFF</button>
-</div>
-
-<h3>🐢 SPEED CONTROL</h3>
-<input type="range" id="speed" min="50" max="150" value="100">
-<p id="speedVal" class="value">100%</p>
-</div>
-
-<div class="panel">
-<h3>🔥 DJ PRESETS</h3>
-<button id="normal">NORMAL</button>
-<button id="deep">DEEP BASS</button>
-<button id="slow">SLOW</button>
-<button id="reset">RESET ALL</button>
-</div>
-
-<div class="panel">
-<h3>💾 RECORD YOUR MIX</h3>
-<button id="record">🔴 START RECORDING</button>
-<button id="stop" disabled>STOP & SAVE</button>
-<p id="recordStatus" class="value">Ready to record</p>
-</div>
-
-<footer>SOULIS DJ STUDIO ULTIMATE • MUSIC YOUR WAY</footer>
+<section>
+<h2>❤️ Favourites</h2>
+<div id="favourites"></div>
+</section>
 
 <script>
-const $=id=>document.getElementById(id);
+const decks={
+ A:document.getElementById("audioA"),
+ B:document.getElementById("audioB")
+};
+let audioContext=null,chains={},recorders=[],recorded=[];
+let favourites=JSON.parse(localStorage.getItem("soulisFav")||"[]");
 
-const decks=[
- {audio:$("audioA"),file:$("fileA"),button:$("playA")},
- {audio:$("audioB"),file:$("fileB"),button:$("playB")}
-];
-
-let ctx=null,master,recordDestination,recorder;
-let recordingChunks=[];
-let nodes=[];
-
-const frequencies=[
- 31,62,125,250,500,1000,2000,4000,8000,16000
-];
-
-function init(){
- if(ctx)return;
-
- ctx=new(window.AudioContext||window.webkitAudioContext)();
-
- master=ctx.createGain();
- master.gain.value=.8;
-
- recordDestination=ctx.createMediaStreamDestination();
-
- master.connect(ctx.destination);
- master.connect(recordDestination);
-
- decks.forEach((deck,index)=>{
-  const source=ctx.createMediaElementSource(deck.audio);
-
-  const bass=ctx.createBiquadFilter();
-  bass.type="lowshelf";
-  bass.frequency.value=150;
-
-  const treble=ctx.createBiquadFilter();
-  treble.type="highshelf";
-  treble.frequency.value=3000;
-
-  const eqFilters=frequencies.map(f=>{
-   const filter=ctx.createBiquadFilter();
-   filter.type="peaking";
-   filter.frequency.value=f;
-   filter.Q.value=1;
-   filter.gain.value=0;
-   return filter;
+function setupAudio(){
+ if(audioContext)return;
+ audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ ["A","B"].forEach(id=>{
+  let source=audioContext.createMediaElementSource(decks[id]);
+  let bass=audioContext.createBiquadFilter();
+  bass.type="lowshelf";bass.frequency.value=150;
+  let treble=audioContext.createBiquadFilter();
+  treble.type="highshelf";treble.frequency.value=4000;
+  let eq=[];
+  [31,62,125,250,500,1000,2000,4000,8000,16000].forEach(f=>{
+   let filter=audioContext.createBiquadFilter();
+   filter.type="peaking";filter.frequency.value=f;
+   filter.Q.value=1;filter.gain.value=0;eq.push(filter);
   });
-
-  const delay=ctx.createDelay(2);
+  let delay=audioContext.createDelay(2);
   delay.delayTime.value=.25;
-
-  const feedback=ctx.createGain();
-  feedback.gain.value=.3;
-
-  const delayWet=ctx.createGain();
-  delayWet.gain.value=0;
-
-  const convolver=ctx.createConvolver();
-  const length=ctx.sampleRate*2;
-  const impulse=ctx.createBuffer(2,length,ctx.sampleRate);
-
-  for(let ch=0;ch<2;ch++){
-   const data=impulse.getChannelData(ch);
-   for(let i=0;i<length;i++){
-    data[i]=(Math.random()*2-1)*Math.pow(1-i/length,3);
-   }
-  }
-
-  convolver.buffer=impulse;
-
-  const reverbWet=ctx.createGain();
-  reverbWet.gain.value=0;
-
-  const deckGain=ctx.createGain();
-  deckGain.gain.value=.707;
-
+  let feedback=audioContext.createGain();
+  feedback.gain.value=.2;
+  let wet=audioContext.createGain();
+  wet.gain.value=0;
+  let dry=audioContext.createGain();
+  dry.gain.value=1;
+  let volume=audioContext.createGain();
   source.connect(bass);
   bass.connect(treble);
-
-  let previous=treble;
-
-  eqFilters.forEach(filter=>{
-   previous.connect(filter);
-   previous=filter;
-  });
-
-  previous.connect(deckGain);
-
-  previous.connect(delay);
-  delay.connect(delayWet);
-  delayWet.connect(deckGain);
-
-  delay.connect(feedback);
-  feedback.connect(delay);
-
-  previous.connect(convolver);
-  convolver.connect(reverbWet);
-  reverbWet.connect(deckGain);
-
-  deckGain.connect(master);
-
-  nodes.push({
-   bass,treble,eqFilters,delayWet,
-   feedback,reverbWet,deckGain
-  });
+  let last=treble;
+  eq.forEach(f=>{last.connect(f);last=f});
+  last.connect(dry);dry.connect(volume);
+  last.connect(delay);delay.connect(feedback);
+  feedback.connect(delay);delay.connect(wet);
+  wet.connect(volume);
+  volume.connect(audioContext.destination);
+  chains[id]={bass,treble,eq,delay,feedback,wet,dry,volume};
  });
-
- updateCross();
+ applyCrossfade();
 }
 
-decks.forEach((deck,index)=>{
- deck.file.onchange=()=>{
-  if(deck.file.files.length){
-   deck.audio.src=URL.createObjectURL(deck.file.files[0]);
-   $("track"+(index===0?"A":"B")).textContent=
-    deck.file.files[0].name;
-  }
- };
+function loadLocal(e,id){
+ let file=e.target.files[0];if(!file)return;
+ decks[id].src=URL.createObjectURL(file);
+ document.getElementById("name"+id).textContent=file.name;
+ setupAudio();
+}
+function playDeck(id){setupAudio();audioContext.resume();decks[id].play()}
+function pauseDeck(id){decks[id].pause()}
+function stopDeck(id){decks[id].pause();decks[id].currentTime=0}
 
- deck.button.onclick=async()=>{
-  init();
-  await ctx.resume();
+function applyCrossfade(){
+ if(!chains.A)return;
+ let v=Number(document.getElementById("cross").value)/100;
+ chains.A.volume.gain.value=Math.cos(v*Math.PI/2);
+ chains.B.volume.gain.value=Math.sin(v*Math.PI/2);
+}
+function crossfade(){applyCrossfade()}
+function masterVolume(v){
+ if(!chains.A)return;
+ chains.A.volume.gain.value=Number(v)/100;
+ chains.B.volume.gain.value=Number(v)/100;
+ applyCrossfade();
+}
+function setBass(v){
+ setupAudio();["A","B"].forEach(id=>chains[id].bass.gain.value=Number(v));
+}
+function setTreble(v){
+ setupAudio();["A","B"].forEach(id=>chains[id].treble.gain.value=Number(v));
+}
+function setEcho(v){
+ setupAudio();["A","B"].forEach(id=>{
+ chains[id].wet.gain.value=Number(v);
+ chains[id].feedback.gain.value=.25;
+ });
+}
+function setReverb(v){
+ setupAudio();
+ // Simple ambience effect using a longer delay
+ ["A","B"].forEach(id=>{
+  chains[id].delay.delayTime.value=.15+Number(v)*.7;
+  chains[id].wet.gain.value=Math.max(chains[id].wet.gain.value,Number(v)*.35);
+ });
+}
+function setSpeed(v){decks.A.playbackRate=Number(v);decks.B.playbackRate=Number(v)}
 
-  if(deck.audio.paused){
-   deck.audio.play().catch(()=>{});
-  }else{
-   deck.audio.pause();
-  }
- };
-
- deck.audio.onplay=async()=>{
-  init();
-  await ctx.resume();
- };
+const frequencies=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const eqBox=document.getElementById("equalizer");
+frequencies.forEach((f,i)=>{
+ let row=document.createElement("div");row.className="eqrow";
+ row.innerHTML=`<small>${f} Hz</small><input type="range" min="-12" max="12" value="0" oninput="setEQ(${i},this.value)">`;
+ eqBox.appendChild(row);
 });
-
-function updateCross(){
- if(!nodes.length)return;
-
- const x=Number($("cross").value)/100;
- nodes[0].deckGain.gain.value=Math.cos(x*Math.PI/2);
- nodes[1].deckGain.gain.value=Math.sin(x*Math.PI/2);
+function setEQ(i,v){
+ setupAudio();["A","B"].forEach(id=>chains[id].eq[i].gain.value=Number(v));
 }
 
-$("cross").oninput=updateCross;
-
-$("bass").oninput=()=>{
- init();
- nodes.forEach(n=>n.bass.gain.value=Number($("bass").value));
- $("bassVal").textContent=$("bass").value+" dB";
-};
-
-$("treble").oninput=()=>{
- init();
- nodes.forEach(n=>n.treble.gain.value=Number($("treble").value));
- $("trebleVal").textContent=$("treble").value+" dB";
-};
-
-$("volume").oninput=()=>{
- if(master)master.gain.value=Number($("volume").value)/100;
-};
-
-frequencies.forEach((freq,index)=>{
- const band=document.createElement("div");
- band.className="band";
-
- const slider=document.createElement("input");
- slider.type="range";
- slider.min=-12;
- slider.max=12;
- slider.value=0;
-
- slider.oninput=()=>{
-  init();
-  nodes.forEach(n=>n.eqFilters[index].gain.value=Number(slider.value));
-  label.textContent=slider.value+" dB";
- };
-
- const label=document.createElement("small");
- label.textContent=freq>=1000?(freq/1000)+"k":freq;
-
- band.append(slider,label);
- $("eq").append(band);
-});
-
-$("flat").onclick=()=>{
- $("eq").querySelectorAll("input").forEach(el=>{
-  el.value=0;
-  el.dispatchEvent(new Event("input"));
- });
-};
-
-function effect(){
- init();
-
- const e=$("echo").dataset.on==="true";
- const r=$("reverb").dataset.on==="true";
-
- nodes.forEach(n=>{
-  n.delayWet.gain.value=e?.45:0;
-  n.reverbWet.gain.value=r?.35:0;
- });
+function preset(p){
+ if(p==="reset"||p==="normal"){
+ document.querySelectorAll('input[type="range"]').forEach(x=>x.value=x.id==="cross"?50:0);
+ document.querySelectorAll("#equalizer input").forEach(x=>x.value=0);
+ setBass(0);setTreble(0);setEcho(0);setReverb(0);setSpeed(1);
+ }else if(p==="bass"){setBass(12);setTreble(2)}
+ else if(p==="slow"){setSpeed(.75)}
 }
 
-$("echo").onclick=()=>{
- const on=$("echo").dataset.on!=="true";
- $("echo").dataset.on=on;
- $("echo").textContent=on?"ECHO ON":"ECHO OFF";
- effect();
-};
-
-$("reverb").onclick=()=>{
- const on=$("reverb").dataset.on!=="true";
- $("reverb").dataset.on=on;
- $("reverb").textContent=on?"REVERB ON":"REVERB OFF";
- effect();
-};
-
-$("speed").oninput=()=>{
- const rate=Number($("speed").value)/100;
- decks.forEach(d=>d.audio.playbackRate=rate);
- $("speedVal").textContent=$("speed").value+"%";
-};
-
-$("normal").onclick=()=>{
- $("bass").value=0;
- $("treble").value=0;
- $("bass").dispatchEvent(new Event("input"));
- $("treble").dispatchEvent(new Event("input"));
- $("flat").click();
-};
-
-$("deep").onclick=()=>{
- $("bass").value=15;
- $("treble").value=3;
- $("bass").dispatchEvent(new Event("input"));
- $("treble").dispatchEvent(new Event("input"));
-};
-
-$("slow").onclick=()=>{
- $("speed").value=75;
- $("speed").dispatchEvent(new Event("input"));
-};
-
-$("reset").onclick=()=>{
- $("normal").click();
-
- $("speed").value=100;
- $("speed").dispatchEvent(new Event("input"));
-
- $("echo").dataset.on="false";
- $("reverb").dataset.on="false";
-
- $("echo").textContent="ECHO OFF";
- $("reverb").textContent="REVERB OFF";
-
- effect();
-};
-
-$("record").onclick=async()=>{
- init();
- await ctx.resume();
-
- if(!window.MediaRecorder){
-  $("recordStatus").textContent=
-   "Recording not supported in this browser";
-  return;
+async function searchMusic(){
+ const q=document.getElementById("search").value.trim();
+ const box=document.getElementById("results");
+ if(!q)return;
+ box.textContent="Searching...";
+ try{
+  const url="https://discoveryprovider.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&limit=20&app_name=SOULIS_DJ_STUDIO";
+  const r=await fetch(url);const data=await r.json();
+  box.innerHTML="";
+  (data.data||[]).forEach(track=>{
+   let b=document.createElement("button");
+   b.textContent="🎵 "+track.title+" — "+track.user.name+"  | Load A | Load B | ♡";
+   b.onclick=()=>loadOnline(track);
+   box.appendChild(b);
+  });
+  if(!box.children.length)box.textContent="No tracks found.";
+ }catch(e){box.textContent="Music search unavailable. Check internet and try again."}
+}
+function loadOnline(track){
+ const choice=prompt("Type A or B to load this track","A");
+ if(!["A","B"].includes((choice||"").toUpperCase()))return;
+ const id=choice.toUpperCase();
+ setupAudio();
+ decks[id].crossOrigin="anonymous";
+ decks[id].src="https://discoveryprovider.audius.co/v1/tracks/"+track.id+"/stream?app_name=SOULIS_DJ_STUDIO";
+ document.getElementById("name"+id).textContent=track.title+" — "+track.user.name;
+ decks[id].load();
+}
+function saveFav(track){
+ if(!favourites.some(x=>x.id===track.id)){
+ favourites.push({id:track.id,title:track.title});
+ localStorage.setItem("soulisFav",JSON.stringify(favourites));
+ showFav();
  }
+}
+function showFav(){
+ const box=document.getElementById("favourites");box.innerHTML="";
+ favourites.forEach(t=>{
+ let b=document.createElement("button");b.textContent="❤️ "+t.title;
+ b.onclick=()=>{loadOnline({id:t.id,title:t.title,user:{name:"Favourite"}})};
+ box.appendChild(b);
+ });
+}
+showFav();
 
- recordingChunks=[];
- recorder=new MediaRecorder(recordDestination.stream);
-
- recorder.ondataavailable=e=>{
-  if(e.data.size)recordingChunks.push(e.data);
- };
-
+function startRecording(){
+ setupAudio();
+ const stream=audioContext.createMediaStreamDestination();
+ chains.A.volume.connect(stream);
+ const recorder=new MediaRecorder(stream.stream);
+ recorded=[];
+ recorder.ondataavailable=e=>{if(e.data.size)recorded.push(e.data)};
  recorder.onstop=()=>{
-  const blob=new Blob(recordingChunks,{type:recorder.mimeType});
-  const url=URL.createObjectURL(blob);
+  const blob=new Blob(recorded,{type:"audio/webm"});
   const a=document.createElement("a");
-
-  a.href=url;
-  a.download="SOULIS-DJ-MIX.webm";
-  a.click();
-
-  $("recordStatus").textContent="Mix saved!";
+  a.href=URL.createObjectURL(blob);a.download="SOULIS-MIX.webm";a.click();
+  document.getElementById("recordStatus").textContent="Recording saved!";
  };
-
- recorder.start();
-
- $("record").disabled=true;
- $("stop").disabled=false;
- $("recordStatus").textContent="Recording your mix...";
-};
-
-$("stop").onclick=()=>{
- if(recorder&&recorder.state==="recording"){
-  recorder.stop();
-  $("record").disabled=false;
-  $("stop").disabled=true;
- }
-};
-
-// ONLINE MUSIC SEARCH
-const API="https://api.audius.co/v1";
-const APP_NAME="SOULIS_DJ_STUDIO";
-
-let currentResults=[];
-
-async function searchOnlineMusic(){
- const query=$("onlineSearch").value.trim();
-
- if(!query){
-  $("onlineStatus").textContent="Pehle song ka naam likho.";
-  return;
- }
-
- $("searchMusic").disabled=true;
- $("onlineStatus").textContent="Searching music...";
- $("onlineResults").innerHTML="";
-
- try{
-  const url=API+"/tracks/search?query="+
-   encodeURIComponent(query)+
-   "&limit=15&app_name="+APP_NAME;
-
-  const response=await fetch(url);
-
-  if(!response.ok){
-   throw new Error("Search request failed");
-  }
-
-  const result=await response.json();
-  currentResults=result.data||[];
-
-  if(currentResults.length===0){
-   $("onlineStatus").textContent="No songs found. Try another search.";
-   return;
-  }
-
-  $("onlineStatus").textContent=
-   currentResults.length+" songs found";
-
-  currentResults.forEach((track,index)=>{
-   const card=document.createElement("div");
-   card.className="track";
-
-   const title=document.createElement("div");
-   title.className="track-title";
-   title.textContent=track.title||"Unknown song";
-
-   const artist=document.createElement("div");
-   artist.className="track-artist";
-   artist.textContent=
-    "Artist: "+(track.user?.name||"Unknown artist");
-
-   const actions=document.createElement("div");
-   actions.className="track-actions";
-
-   const buttonA=document.createElement("button");
-   buttonA.textContent="▶ LOAD DECK A";
-
-   buttonA.onclick=()=>{
-    loadOnlineTrack(index,0);
-   };
-
-   const buttonB=document.createElement("button");
-   buttonB.textContent="▶ LOAD DECK B";
-
-   buttonB.onclick=()=>{
-    loadOnlineTrack(index,1);
-   };
-
-   actions.append(buttonA,buttonB);
-   card.append(title,artist,actions);
-
-   $("onlineResults").append(card);
-  });
-
- }catch(error){
-  $("onlineStatus").textContent=
-   "Music search failed. Internet check karo aur dobara try karo.";
- }finally{
-  $("searchMusic").disabled=false;
- }
+ recorder.start();recorders=[recorder];
+ document.getElementById("recordStatus").textContent="Recording...";
 }
-
-async function loadOnlineTrack(index,deckIndex){
- const track=currentResults[index];
-
- if(!track||!track.id)return;
-
- const deck=decks[deckIndex];
- const name=deckIndex===0?"A":"B";
-
- $("onlineStatus").textContent="Loading "+track.title+"...";
-
- try{
-  init();
-  await ctx.resume();
-
-  const streamURL=API+"/tracks/"+encodeURIComponent(track.id)+
-   "/stream?app_name="+APP_NAME;
-
-  deck.audio.pause();
-  deck.audio.crossOrigin="anonymous";
-  deck.audio.src=streamURL;
-  deck.audio.load();
-
-  $("track"+name).textContent=
-   track.title+" — "+(track.user?.name||"Unknown artist");
-
-  deck.audio.play().then(()=>{
-   $("onlineStatus").textContent=
-    "Playing on Deck "+name;
-  }).catch(()=>{
-   $("onlineStatus").textContent=
-    "Play nahi hua. Dusra track try karo.";
-  });
-
- }catch(error){
-  $("onlineStatus").textContent=
-   "Track load nahi hua. Dobara try karo.";
- }
-}
-
-$("searchMusic").onclick=searchOnlineMusic;
-
-$("onlineSearch").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  searchOnlineMusic();
- }
-});
-
-</script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("SOULIS DJ Offline Ready"))
-      .catch(err => console.log(err));
-  });
+function stopRecording(){
+ if(recorders[0]&&recorders[0].state!=="inactive")recorders[0].stop();
 }
 </script>
 </body>
