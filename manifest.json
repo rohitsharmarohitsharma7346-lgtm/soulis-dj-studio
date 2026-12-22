@@ -1,0 +1,10 @@
+{
+  "name": "SOULIS DJ STUDIO",
+  "short_name": "SOULIS DJ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080817",
+  "theme_color": "#080817",
+  "orientation": "portrait",
+  "icons": []
+}
